@@ -1,6 +1,40 @@
 {
   "name": "Lober26 Community",
-  "description": "Stable · Бесплатно. Стабильных релизов пока нет.",
+  "description": "Бесплатно · DockPlus 0.1.0 Beta.",
   "icon": "https://loberjailed.github.io/Lober26-Source/logo.png?v=2",
-  "packages": []
+  "packages": [
+    {
+      "id": "com.lober26.dockplus",
+      "name": "DockPlus",
+      "version": "0.1.0",
+      "author": "Lober26",
+      "section": "Home Screen",
+      "description": "От 4 до 8 мест в стандартном доке iOS. Интервалы рассчитывает SpringBoard. Экспериментальная версия, на iPhone не проверена.",
+      "prefs": [
+        {
+          "key": "count",
+          "kind": "slider",
+          "title": "Количество мест",
+          "default": 5,
+          "min": 4,
+          "max": 8,
+          "step": 1
+        },
+        {
+          "key": "size",
+          "kind": "slider",
+          "title": "Размер иконок (%)",
+          "default": 100,
+          "min": 50,
+          "max": 120,
+          "step": 5
+        },
+        {
+          "kind": "note",
+          "title": "Размер ограничен свободным местом. Перед уменьшением числа мест уберите лишние иконки. Перед отключением оставьте не больше четырёх. Отключите Dock5 и другие настройки сетки дока."
+        }
+      ],
+      "script": "// Dock5's two grids, using the model setter available through jinsb's JS bridge.\nlet enabled=false, count=5, size=1, lists=[], nextSearch=0, scaled=[];\nconst warnings=new Set();\nfunction warn(message) {\n  if (!warnings.has(message)) log('DockPlus: '+message);\n  warnings.add(message);\n}\nfunction dock(list) {\n  return ['SBIconLocationDock','SBIconLocationFloatingDock'].includes(list.iconLocation());\n}\nfunction axis(pair) {\n  if (!Array.isArray(pair) || pair.length!==2) return -1;\n  return pair.findIndex((n,i)=>Number.isInteger(n) && n>=4 && n<=8 && pair[1-i]===1);\n}\nfunction layout(list) {\n  list.setIconsNeedLayout();\n  list.layoutIconsNow();\n}\nfunction resize(state,target) {\n  const {list,last}=state;\n  const model=list.model(), config=list.layout().layoutConfiguration();\n  const grid=model.gridSize(), i=axis(grid);\n  if (i<0 || grid[i]!==model.maxNumberOfIcons()) throw Error('unsupported model grid');\n  if (grid[i]!==4 && grid[i]!==last) throw Error('another dock configuration is active');\n  const changes=[];\n  for (const orientation of ['Portrait','Landscape']) {\n    const pair=[config.call('numberOf'+orientation+'Columns'),config.call('numberOf'+orientation+'Rows')];\n    const j=axis(pair);\n    if (j<0) throw Error('unsupported '+orientation+' grid');\n    if (pair[j]!==4 && pair[j]!==last) throw Error('another dock layout is active');\n    if (pair[j]!==target) changes.push([orientation+(j?'Rows':'Columns'),pair[j]]);\n  }\n  if (grid[i]===target && !changes.length) return;\n  if (target<grid[i]) {\n    const used=model.respondsToSelector_('numberOfIcons') ? model.numberOfIcons() : list.icons().length;\n    if (!Number.isInteger(used) || used>target) throw Error('remove extra icons before reducing capacity to '+target);\n  }\n  const undo=[];\n  try {\n    if (grid[i]!==target) {\n      if (!model.respondsToSelector_('setGridSize:')) throw Error('setGridSize: unavailable');\n      const updated=grid.slice();\n      updated[i]=target;\n      undo.push(()=>model.setGridSize_(grid));\n      model.setGridSize_(updated);\n      if (model.maxNumberOfIcons()!==target) throw Error('capacity unchanged');\n    }\n    for (const [key,old] of changes) {\n      const set=n=>config.call('setNumberOf'+key+':',n);\n      undo.push(()=>set(old));\n      set(target);\n      if (config.call('numberOf'+key)!==target) throw Error('layout unchanged');\n    }\n    layout(list);\n    state.last=target;\n    log('DockPlus: capacity='+target);\n  } catch(e) {\n    for (const restore of undo.reverse()) try { restore(); } catch(err) { warn('rollback: '+err); }\n    if (undo.length) layout(list);\n    throw e;\n  }\n}\nfunction matches(t,s) {\n  return t.length===6 && t.every((v,i)=>Math.abs(v-((i===0 || i===3)?s:0))<0.0001);\n}\nfunction scale(view,s) { view.setTransform_([s,0,0,s,0,0]); }\nfunction fit(list,next) {\n  const [, ,w,h]=list.bounds(), vertical=h>w;\n  if (!(w>0 && h>0)) return;\n  const icons=list.subviews().filter(v=>v.isKindOfClass_('SBIconView'));\n  if (!icons.length) return;\n  // Keep native centers. Limit scale by the tightest actual gap.\n  const centers=icons.map(v=>v.center()[vertical?1:0]).sort((a,b)=>a-b);\n  let pitch=Math.max(w,h)/count;\n  for (let i=1;i<centers.length;i++) pitch=Math.min(pitch,centers[i]-centers[i-1]);\n  if (!(pitch>4)) return;\n  for (const view of icons) {\n    const [, ,width,height]=view.bounds();\n    const s=Math.min(size,(pitch-4)/(vertical?height:width),Math.min(w,h)/(vertical?width:height));\n    if (!(s>0)) continue;\n    const old=scaled.find(entry=>entry.view.isEqual_(view));\n    const t=view.transform();\n    if (!matches(t,1) && !(old && matches(t,old.s))) continue;\n    if (!matches(t,s)) scale(view,s);\n    if (old) old.kept=true;\n    if (s!==1) next.push({view,s});\n  }\n}\nfunction update() {\n  const now=Date.now(), next=[];\n  if (enabled && now>=nextSearch) {\n    const found=[];\n    for (const list of views('SBIconListView')) try {\n      if (dock(list) && list.window()) found.push(lists.find(s=>s.list.isEqual_(list)) || {list,last:4});\n    } catch(e) { warn(String(e)); }\n    lists=found;\n    nextSearch=now+(lists.length?300000:30000);\n    if (!lists.length) warn('dock not found');\n  }\n  for (const state of lists) try {\n    const {list}=state;\n    if (!dock(list)) continue;\n    if (enabled && !list.window()) { nextSearch=0; continue; }\n    resize(state,enabled?count:4);\n    if (enabled) fit(list,next);\n  } catch(e) { warn(String(e)); }\n  for (const {view,s,kept} of scaled) try {\n    if (!kept && matches(view.transform(),s)) scale(view,1);\n  } catch(e) { warn('restore: '+e); }\n  scaled=next;\n}\nfunction configure() {\n  if (!enabled) return;\n  count=Math.min(8,Math.max(4,Math.round(Number(pref('count'))||5)));\n  size=Math.min(120,Math.max(50,Number(pref('size'))||100))/100;\n  warnings.clear();\n  update();\n}\nfunction toggle(on) {\n  enabled=on;\n  nextSearch=0;\n  if (on) configure();\n  else { update(); lists=[]; }\n}\nonPrefs(configure);\nonSwitch(toggle);\nevery(5,()=>{if (enabled) update();});\ntoggle(true);\n"
+    }
+  ]
 }

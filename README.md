@@ -9,7 +9,9 @@
 | Lober26 Community | Бесплатно | https://loberjailed.github.io/Lober26-Source/stable.json |
 | Lober26 Premium | Платно · 250 ₽ | [Купить в Telegram — @Lober26](https://t.me/Lober26) |
 
-В Community стабильных релизов пока нет. [Скопировать адрес Community на сайте](https://loberjailed.github.io/Lober26-Source/).
+**DockPlus 0.1.0 Beta** доступен бесплатно в Community. В доке от 4 до 8 мест (по умолчанию 5). Размер иконок — 50–120%, с ограничением по доступному месту. Интервалы рассчитывает SpringBoard. На iPhone пока не проверено.
+
+Отключите Dock5 перед включением DockPlus. Перед уменьшением числа мест уберите лишние иконки, перед отключением оставьте не больше четырёх. [Скопировать адрес Community на сайте](https://loberjailed.github.io/Lober26-Source/).
 
 ## Lober26 Premium
 
