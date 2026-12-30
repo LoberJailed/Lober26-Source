@@ -1,5 +1,9 @@
 # Lober26 · jinsb Sources
 
+Русский · [English guide](README.en.md) · [English source](https://loberjailed.github.io/Lober26-Source/stable-en.json)
+
+Для английской версии Premium добавьте `?lang=en` в конец персональной ссылки. Без этого параметра язык остаётся русским.
+
 <img src="logo.png?v=2" width="96" alt="Lober26">
 
 Чтобы добавить бесплатный источник, откройте в jinsb **Sources → «+»** и вставьте адрес Community.

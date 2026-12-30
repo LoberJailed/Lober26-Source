@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lober26 · Community and Premium</title>
+<link rel="icon" href="logo.png?v=2">
+<link rel="stylesheet" href="site.css">
+<link rel="alternate" hreflang="ru" href="./?lang=ru">
+<main>
+<nav aria-label="Language"><a href="./?lang=ru" lang="ru">Русский</a> · English</nav>
+<header><img src="logo.png?v=2" alt=""><div><small>JINSB / SOURCES</small><h1>Lober26</h1></div></header>
+<p>In jinsb, open Sources, tap “+” and paste the English source URL below.</p>
+<section>
+<article>
+<strong>Free</strong>
+<h2>Lober26 Community</h2>
+<p>Get DuoBar Ring and Capsule 1.1.0, 2nd Clock Fix 1.0.0 and DockPlus 0.1.1 Beta with English descriptions and settings.</p>
+<input readonly aria-label="English Community URL" value="https://loberjailed.github.io/Lober26-Source/stable-en.json">
+<button type="button" aria-live="polite">Copy English source URL</button>
+</article>
+<article>
+<strong>Paid · 250 RUB</strong>
+<h2>Lober26 Premium</h2>
+<p>All four current packages are also free in Community. Already have Premium? Append <code>?lang=en</code> to your personal URL for English. Keep your link private.</p>
+<a class="telegram" href="https://t.me/Lober26">Message @Lober26</a>
+</article>
+</section>
+<h2>DockPlus 0.1.1 Beta</h2>
+<p>Choose 4–8 Dock slots and adjust icon size. Disable Dock5 first. Before turning DockPlus off, leave at most four icons in the Dock.</p>
+<h2>2nd Clock Fix 1.0.0</h2>
+<p>Keep time and date sizes consistent when switching apps. Enable 2nd and use matching sizes in both tweaks.</p>
+<h2>DuoBar Ring and Capsule 1.1.0</h2>
+<p>Choose one style at a time. Adjust the size from 70% to 130%, hide the battery percentage or display 4G instead of LTE. The Wi-Fi icon fades into the mobile network label when you disconnect.</p>
+<p>Follow Dynamic Island with a gap of 0–16 pt (default: 6 pt). If iOS does not report its edge, DuoBar follows the signal icons instead.</p>
+<p>Move the indicator up to 40 pt left or right. Lock its horizontal position to keep it in place. An expanded Dynamic Island may cover a locked indicator.</p>
+<img src="preview.png" alt="Ring on the left and Capsule on the right at 10% and 68% charge on light and dark backgrounds">
+</main>
+<script>
+  const field=document.querySelector('input'), button=document.querySelector('button');
+  field.onclick=()=>field.select();
+  button.onclick=async()=>{
+    try { await navigator.clipboard.writeText(field.value); button.textContent='URL copied' }
+    catch { field.focus(); field.select(); button.textContent='Choose Copy from the menu' }
+  };
+</script>
+</html>
