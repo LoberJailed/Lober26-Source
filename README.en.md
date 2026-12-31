@@ -8,7 +8,7 @@ In jinsb, go to **Sources → +** and paste this URL for English descriptions an
 https://loberjailed.github.io/Lober26-Source/stable-en.json
 ```
 
-All four packages are free in Community. For Premium (250 RUB), contact [@Lober26](https://t.me/Lober26). To use Premium in English, append `?lang=en` to your personal URL. Keep the link private. The original URL uses Russian.
+All five packages are free in Community. For Premium (250 RUB), contact [@Lober26](https://t.me/Lober26). To use Premium in English, append `?lang=en` to your personal URL. Keep the link private. The original URL uses Russian.
 
 The English and Russian sources use the same package IDs. Choose one language per source. If an installed tweak still shows Russian settings, reinstall it from the English source.
 
@@ -28,6 +28,10 @@ DuoBar needs an active jinsb session and a visible, compatible status bar. For t
 ## 2nd Clock Fix 1.0.0
 
 Keeps the time and date at consistent sizes across apps. Enable the 2nd two-line clock and set matching time and date sizes in both tweaks.
+
+## AniTime 0.1.3
+
+Animated characters display the time on the Lock Screen. Seconds are on by default. Choose animated or static digits, 12- or 24-hour time, size, position and animation speed. Keep jinsb running in the background for the clock to update. Adapted for jinsb from AniTime by yan.
 
 ## DockPlus 0.1.1 Beta
 
