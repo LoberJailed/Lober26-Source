@@ -12,7 +12,7 @@ All five packages are free in Community. For Premium (250 RUB), contact [@Lober2
 
 The English and Russian sources use the same package IDs. Choose one language per source. If an installed tweak still shows Russian settings, reinstall it from the English source.
 
-## DuoBar Ring and Capsule 1.1.0
+## DuoBar Ring and Capsule 1.2.0
 
 ![Ring and Capsule at 10% and 68% charge](preview.png)
 
@@ -21,7 +21,9 @@ Choose **one style at a time**. Both show battery level, Wi-Fi and cellular sign
 - Adjust size from 70% to 130% in 5% steps. Available space limits the size. Hiding the percentage also hides the charging symbol.
 - Follow Dynamic Island with a 0–16 pt gap (default: 6 pt). If iOS does not expose the island edge, the gap is measured from the signal icons. The latest movement changes still need testing on an iPhone.
 - Shift the indicator up to 40 pt left or right in 1 pt steps. Locking its horizontal position stops it from following Dynamic Island. The expanded island may cover it.
-- Without Wi-Fi, DuoBar uses the system network label when available. Otherwise, it can show LTE or 4G whenever there is a cellular signal, even if mobile data is off. The 4G option only changes the text.
+- Without Wi-Fi, DuoBar uses the system network label when available. Otherwise, it can show LTE, 4G or 5G whenever there is a cellular signal, even if mobile data is off. The 4G and 5G options only change the text.
+- With two SIM cards, DuoBar shows the primary active line. If the primary line is off, it uses the second line.
+- Capsule fills along its rounded contour. Only one status bar shows DuoBar: the second bar used by Control Center keeps the stock icons. If DuoBar does not appear, send the `DuoBar:` lines from the log.
 
 DuoBar needs an active jinsb session and a visible, compatible status bar. For troubleshooting, look for `DuoBar:` in the log. Disable both styles to restore the system icons. Inspired by [DuoBar by 34306](https://github.com/34306/DuoBar).
 
