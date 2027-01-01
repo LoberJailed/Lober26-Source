@@ -12,7 +12,7 @@ All five packages are free in Community. For Premium (250 RUB), contact [@Lober2
 
 The English and Russian sources use the same package IDs. Choose one language per source. If an installed tweak still shows Russian settings, reinstall it from the English source.
 
-## DuoBar Ring and Capsule 1.2.2
+## DuoBar Ring and Capsule 1.2.1
 
 ![Ring and Capsule at 10% and 68% charge](preview.png)
 
